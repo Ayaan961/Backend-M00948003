@@ -8,7 +8,7 @@ var lessons = [
         id: 1,
         subject: 'Mathematics',
         location: 'Wembley',
-        price: 20,
+        price: 99,
         spaces: 5,
         image: 'images/Maths.png'
     },
