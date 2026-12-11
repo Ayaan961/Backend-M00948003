@@ -8,7 +8,7 @@ var lessons = [
         id: 1,
         subject: 'Mathematics',
         location: 'Wembley',
-        price: 99,
+        price: 20,
         spaces: 5,
         image: 'images/Maths.png'
     },
@@ -102,10 +102,12 @@ var lessons = [
     }
 ]
 
+app.get("/lessons", function (request, response) {
+    response.json(lessons);
+});
 
 app.use(function (request, response) {
-    console.log("In comes a request to: " + request.url);
-    response.json(lessons);
+    response.status(404).send("Page Not Found!");
 });
 
 app.listen(3000, function () {
