@@ -4,7 +4,7 @@ var path = require("path");
 var app = express();
 require("dotenv").config({ path: "./config.env" });
 
-const { MongoClient } = require("mongodb");
+const { MongoClient, ObjectId } = require("mongodb");
 
 const uri = process.env.MONGODB_PREFIX +
     process.env.MONGODB_USERNAME + ":" +
@@ -15,6 +15,7 @@ const client = new MongoClient(uri);
 const db = client.db("SpaceForSkills");
 
 app.use(cors());
+app.use(express.json());
 
 // Logger middleware
 app.use(function (request, response, next) {
@@ -29,6 +30,29 @@ app.get("/lessons", async function (request, response) {
     let collection = await db.collection("Lessons");
     let results = await collection.find({}).toArray();
     response.send(results);
+});
+
+// Save customer orders to MongoDB
+app.post("/orders", async function (request, response) {
+    var body = request.body;
+    let collection = await db.collection("Orders");
+    let result = await collection.insertOne(body);
+    response.send(result);
+});
+
+// Update lesson information
+app.put("/lessons/:_id", async function (request, response) {
+    let collection = await db.collection("Lessons");
+    let tempid = request.params._id;
+
+    const query = { _id: new ObjectId(tempid) };
+    const updates = {
+        $set: request.body
+    };
+
+    let result = await collection.updateOne(query, updates);
+    response.send(result);
+    console.log(result);
 });
 
 app.use(function (request, response) {
