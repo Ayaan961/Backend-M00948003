@@ -101,7 +101,11 @@ var lessons = [
         image: 'images/Drama.jpg'
     }
 ]
-
+// Logger middleware
+app.use(function(request, response, next) {
+    console.log(request.method + " " + request.url);
+    next();
+});
 app.get("/lessons", function (request, response) {
     response.json(lessons);
 });
