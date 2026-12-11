@@ -49,6 +49,13 @@ app.get("/search", async function (request, response) {
     response.send(results);
 });
 
+// Retrieve all teachers
+app.get("/teachers", async function (request, response) {
+    let collection = await db.collection("Teachers");
+    let results = await collection.find({}).toArray();
+    response.send(results);
+});
+
 // Save customer orders to MongoDB
 app.post("/orders", async function (request, response) {
     var body = request.body;
