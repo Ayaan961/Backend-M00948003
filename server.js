@@ -32,6 +32,23 @@ app.get("/lessons", async function (request, response) {
     response.send(results);
 });
 
+// Search lessons
+app.get("/search", async function (request, response) {
+    let search = String(request.query.q || "").toLowerCase().trim();
+
+    let collection = await db.collection("Lessons");
+    let lessons = await collection.find({}).toArray();
+
+    let results = lessons.filter(lesson =>
+        lesson.subject.toLowerCase().includes(search) ||
+        lesson.location.toLowerCase().includes(search) ||
+        String(lesson.price).includes(search) ||
+        String(lesson.spaces).includes(search)
+    );
+
+    response.send(results);
+});
+
 // Save customer orders to MongoDB
 app.post("/orders", async function (request, response) {
     var body = request.body;
