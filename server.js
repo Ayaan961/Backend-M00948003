@@ -1,5 +1,6 @@
 var express = require("express");
 var cors = require("cors");
+var path = require("path");
 var app = express();
 
 app.use(cors());
@@ -102,10 +103,14 @@ var lessons = [
     }
 ]
 // Logger middleware
-app.use(function(request, response, next) {
+app.use(function (request, response, next) {
     console.log(request.method + " " + request.url);
     next();
 });
+// Static file middleware
+var publicPath = path.resolve(__dirname, "staticFiles");
+app.use("/images", express.static(publicPath));
+
 app.get("/lessons", function (request, response) {
     response.json(lessons);
 });
