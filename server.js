@@ -56,6 +56,21 @@ app.get("/teachers", async function (request, response) {
     response.send(results);
 });
 
+// Count purchased spaces for a lesson
+app.get("/enrolment/:lessonid", async function (request, response) {
+    let lessonid = Number(request.params.lessonid);
+    let collection = await db.collection("Orders");
+    let orders = await collection.find({}).toArray();
+
+    let enrolment = 0;
+
+    for (let order of orders) {
+        enrolment += order.lessonIDs.filter(id => id === lessonid).length;
+    }
+
+    response.send({ lessonid: lessonid, enrolment: enrolment });
+});
+
 // Save customer orders to MongoDB
 app.post("/orders", async function (request, response) {
     var body = request.body;
